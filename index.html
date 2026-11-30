@@ -371,7 +371,7 @@ var MILES = {3:"答了几道了，你的偏好开始浮出水面…",7:"一半�
 
 var scores, words, shown, scoredCount, concreteCount, cStreak, cTotal;
 var dailyPool, scenPool, askedIds, answeredMap;
-var forcedUsed, forcedPending, askStage, askUsed, hiddenKey, current, pickLock;
+var forcedUsed, forcedPending, askStage, askUsed, hiddenKey, current, pickLock, quizStart;
 
 function shuffle(arr){ var a = arr.slice(); for (var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 
@@ -519,6 +519,7 @@ function handlePick(nxt, letter){
 }
 
 function finishToResult(){
+  if (!hiddenKey && quizStart && (Date.now() - quizStart) <= 30000){ hiddenKey = Math.random() < 0.5 ? "takaichi" : "chiang"; }
   show("view-calc");
   setTimeout(showResult, 1100);
 }
@@ -594,7 +595,7 @@ function showResult(){
   show("view-result");
 }
 
-function startQuiz(){ resetState(); show("view-quiz"); renderNext(); }
+function startQuiz(){ resetState(); quizStart = Date.now(); show("view-quiz"); renderNext(); }
 
 $("btn-start").addEventListener("click", startQuiz);
 $("btn-quit").addEventListener("click", function(){ show("view-start"); });
