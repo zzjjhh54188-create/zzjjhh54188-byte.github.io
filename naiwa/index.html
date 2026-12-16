@@ -28,13 +28,26 @@
   #toast{position:fixed;top:18%;left:50%;transform:translateX(-50%) scale(.8);z-index:7;color:#fff;font-size:30px;font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.25),0 0 22px rgba(255,180,0,.6);opacity:0;pointer-events:none;white-space:nowrap;transition:opacity .2s,transform .2s}
   #toast.show{opacity:1;transform:translateX(-50%) scale(1)}
   .overlay{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:calc(8vh + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));pointer-events:none}
+  #titleScr{justify-content:space-between;padding-top:calc(5vh + env(safe-area-inset-top,0px));padding-bottom:calc(4.5vh + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .homeTop{display:flex;flex-direction:column;align-items:center}
+  .homeBottom{display:flex;flex-direction:column;align-items:center}
+  .badge{background:rgba(20,90,60,.55);color:#d8ffe9;font-weight:800;font-size:13px;letter-spacing:3px;padding:5px 16px;border-radius:999px;margin-bottom:8px;backdrop-filter:blur(4px)}
+  #bestChip{margin-top:10px;background:rgba(20,40,60,.45);color:#ffd94d;font-weight:800;font-size:14px;padding:5px 16px;border-radius:999px;backdrop-filter:blur(4px)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;max-width:94vw;margin-top:16px;padding:0 8px}
+  .chip{background:rgba(15,35,55,.52);color:#eaf7ff;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:700;backdrop-filter:blur(4px)}
+  .chip b{color:#ffd94d}
+  body.atHome #scorePlate,body.atHome #coinPlate,body.atHome #pauseBtn{display:none}
+  #powJet{background:rgba(190,85,0,.6)}
+  .ghostBtn{pointer-events:auto;border:2px solid rgba(255,255,255,.5);cursor:pointer;background:transparent;color:#fff;font-size:16px;font-weight:800;letter-spacing:2px;padding:10px 34px;border-radius:999px;margin-top:12px}
+  .ghostBtn:active{transform:scale(.96)}
+  @keyframes startPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.13)}}
+  #startBtn{animation:startPulse 1.5s ease-in-out infinite;font-size:30px;padding:18px 66px}
+  @media (prefers-reduced-motion: reduce){#startBtn{animation:none}}
   .overlay.hidden{display:none}
   .title{font-size:min(16vw,80px);font-weight:900;color:#fff;letter-spacing:4px;text-shadow:0 4px 0 #57b86b,0 8px 0 rgba(0,0,0,.18),0 0 34px rgba(255,255,255,.45);margin-bottom:2px}
   .subtitle{color:#fff;font-weight:700;font-size:16px;text-shadow:0 2px 6px rgba(0,60,90,.55);margin-bottom:16px;text-align:center;padding:0 20px}
   .bigBtn{pointer-events:auto;border:none;cursor:pointer;background:linear-gradient(180deg,#ffd94d,#ffab1a);color:#6b3d00;font-size:26px;font-weight:900;letter-spacing:3px;padding:16px 58px;border-radius:999px;box-shadow:0 6px 0 #d97f00,0 14px 28px rgba(0,0,0,.3)}
   .bigBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #d97f00}
-  .howto{margin-top:18px;background:rgba(15,35,55,.5);color:#eaf7ff;border-radius:16px;padding:10px 20px;font-size:14.5px;line-height:1.75;text-align:center;backdrop-filter:blur(4px)}
-  .howto b{color:#ffd94d}
   #overCard{background:rgba(18,30,48,.74);border:2px solid rgba(255,255,255,.25);border-radius:26px;padding:26px 40px 30px;text-align:center;color:#fff;backdrop-filter:blur(6px);box-shadow:0 24px 60px rgba(0,0,0,.45);max-width:92vw}
   #overTitle{font-size:32px;font-weight:900;color:#ff6b5e;letter-spacing:2px;margin-bottom:4px}
   #overSub{font-size:14px;opacity:.85;margin-bottom:16px}
@@ -56,14 +69,26 @@
     <button class="iconBtn" id="pauseBtn" aria-label="暂停">⏸</button>
   </div>
 </div>
-<div id="powerBar"><div class="power" id="powMagnet">🧲 磁铁</div><div class="power" id="powShield">🛡 护盾</div></div>
+<div id="powerBar"><div class="power" id="powMagnet">🧲 磁铁</div><div class="power" id="powShield">🛡 护盾</div><div class="power" id="powJet">🚀 喷气背包</div></div>
 <div id="toast"></div>
 
 <div class="overlay" id="titleScr">
-  <div class="title">奶蛙跑酷</div>
-  <div class="subtitle">刀盾狗在后面追！别撞上，撞了它就扑近一步</div>
-  <button class="bigBtn" id="startBtn">开始逃跑</button>
-  <div class="howto"><b>左右滑</b> 换道 · <b>上滑</b> 大跳 · <b>下滑</b> 滑铲加速<br><b>路障</b>能跳上去踩稳，再上滑跳一次；<b>红绿灯杆</b>和<b>斜坡火车</b>也能上高处</div>
+  <div class="homeTop">
+    <div class="badge">奶 蛙 站 · 大 逃 亡</div>
+    <div class="title">奶蛙跑酷</div>
+    <div class="subtitle">刀盾狗在后面追！别撞上，撞了它就扑近一步</div>
+    <div id="bestChip">最高分 0</div>
+  </div>
+  <div class="homeBottom">
+    <button class="bigBtn" id="startBtn">▶ 开跑</button>
+    <div class="chips">
+      <span class="chip"><b>左右滑</b> 换道</span>
+      <span class="chip"><b>上滑</b> 大跳</span>
+      <span class="chip"><b>下滑</b> 滑铲加速</span>
+      <span class="chip"><b>路障</b>能踩上去再跳</span>
+      <span class="chip"><b>喷气背包</b>上天吃金币，只能左右滑</span>
+    </div>
+  </div>
 </div>
 
 <div class="overlay hidden" id="overScr" style="justify-content:center;padding-bottom:0">
@@ -76,7 +101,8 @@
       <div class="stat"><div class="v" id="finalDist">0</div><div class="k">米</div></div>
     </div>
     <div id="bestLine"></div>
-    <button class="bigBtn" id="againBtn">再跑一次</button>
+    <button class="bigBtn" id="againBtn">再跑一次</button><br>
+    <button class="ghostBtn" id="homeBtn">回主页</button>
   </div>
 </div>
 <div id="darken"></div>
@@ -273,7 +299,9 @@ var sfx={
   growl:function(){tone(75,0.5,"sawtooth",0.16,55);noiseBurst(0.4,0.08,260);},
   heartbeat:function(){tone(58,0.14,"sine",0.4,40);tone(52,0.12,"sine",0.3,38,0.17);},
   knife:function(){noiseBurst(0.16,0.2,3200);tone(2400,0.14,"sine",0.05,900);},
-  caught:function(){sfx.roar();tone(1200,0.5,"sine",0.16,300,0.1);}
+  caught:function(){sfx.roar();tone(1200,0.5,"sine",0.16,300,0.1);},
+  jet:function(){noiseBurst(1.0,0.22,900);tone(220,0.9,"sawtooth",0.1,660);},
+  beep:function(){tone(1180,0.11,"square",0.12);}
 };
 /* 简单循环 BGM */
 var bgmStep=0,bgmTimer=0;
@@ -343,7 +371,40 @@ function buildFrog(){
     });
     return pivot;
   }
-  return {group:g,body:body,belly:belly,armL:arm(-1),armR:arm(1),footL:leg(-1),footR:leg(1),eyeL:eyeL,eyeR:eyeR};
+  /* 喷气背包：双罐 + 双喷口 + 背带，平时隐藏，吃到道具才背上（背朝镜头，正好展示） */
+  var jetpack=new THREE.Group(); jetpack.position.set(0,0,0); jetpack.visible=false; body.add(jetpack);
+  var tankM=new THREE.MeshStandardMaterial({color:0xd8402e,roughness:0.35,metalness:0.45});
+  var steelM=new THREE.MeshStandardMaterial({color:0xc9d2dc,roughness:0.3,metalness:0.8});
+  var packPlate=box(mat(0x37424e,0.6),0.78,0.95,0.16,0,1.02,-0.47,jetpack); packPlate.castShadow=true;
+  box(mat(0xffd94d,0.5),0.3,0.18,0.05,0,1.28,-0.57,jetpack);            // 背板警示牌
+  var flames=[];
+  [-1,1].forEach(function(sd){
+    var tank=mesh(new THREE.CapsuleGeometry(0.175,0.52,4,14),tankM,sd*0.27,1.04,-0.62,jetpack);
+    tank.castShadow=true;
+    mesh(new THREE.CylinderGeometry(0.185,0.185,0.1,14),steelM,sd*0.27,1.24,-0.62,jetpack); // 罐身钢箍
+    ball(steelM,0.09,0.09,0.09,sd*0.27,1.47,-0.62,jetpack);              // 罐顶阀门
+    var nozzle=mesh(new THREE.CylinderGeometry(0.085,0.17,0.24,14),steelM,sd*0.27,0.52,-0.62,jetpack);
+    nozzle.castShadow=true;
+    var flame=new THREE.Group(); flame.position.set(sd*0.27,0.42,-0.62); jetpack.add(flame);
+    var fo=mesh(new THREE.ConeGeometry(0.17,0.95,14),
+      new THREE.MeshBasicMaterial({color:0xff7a1a,transparent:true,opacity:0.85,depthWrite:false}),0,-0.46,0,flame);
+    fo.rotation.x=Math.PI;
+    var fi=mesh(new THREE.ConeGeometry(0.095,0.62,12),
+      new THREE.MeshBasicMaterial({color:0xffe066,transparent:true,opacity:0.95,depthWrite:false}),0,-0.3,0,flame);
+    fi.rotation.x=Math.PI;
+    flame.scale.set(1,0.001,1);
+    flames.push(flame);
+  });
+  var pipe=mesh(new THREE.TorusGeometry(0.27,0.045,8,20,Math.PI),steelM,0,1.47,-0.62,jetpack);
+  /* 背带绕过肚子 + 前扣 */
+  var strapM=mat(0x6e4a22,0.8);
+  var strap=mesh(new THREE.TorusGeometry(0.56,0.05,8,28),strapM,0,1.06,0.02,jetpack);
+  strap.rotation.x=Math.PI/2; strap.scale.set(1,0.88,1);
+  box(mat(0xffd94d,0.45),0.2,0.16,0.07,0,1.02,0.56,jetpack);
+  [-1,1].forEach(function(sd){
+    var sh=box(strapM,0.13,0.5,0.06,sd*0.3,1.32,0.34,jetpack); sh.rotation.x=0.5;
+  });
+  return {group:g,body:body,belly:belly,armL:arm(-1),armR:arm(1),footL:leg(-1),footR:leg(1),eyeL:eyeL,eyeR:eyeR,jetpack:jetpack,flames:flames};
 }
 
 /* ---------- 刀盾狗（恐怖追赶者） ---------- */
@@ -737,49 +798,63 @@ function buildOverhead(){
 function buildPole(){
   var g=new THREE.Group();
   var steel=mat(0x2e7d6b,0.55), steelDark=mat(0x22604f,0.6);
-  var beam=box(steel,0.72,0.16,9.2,0,1.97,0,g); beam.castShadow=true;
-  box(mat(0xffd94d,0.7),0.46,0.035,9.2,0,2.065,0,g);
-  [-0.36,0.36].forEach(function(x){ box(steelDark,0.06,0.14,9.2,x,2.1,0,g); });
+  var beam=box(steel,1.04,0.16,9.2,0,1.97,0,g); beam.castShadow=true;
+  box(mat(0xffd94d,0.7),0.72,0.035,9.2,0,2.065,0,g);
+  [-0.49,0.49].forEach(function(x){ box(steelDark,0.06,0.14,9.2,x,2.1,0,g); });
   [-4.1,4.1].forEach(function(z){
     var post=mesh(new THREE.CylinderGeometry(0.1,0.12,2.0,10),steelDark,1.18,1.0,z,g);
     post.castShadow=true;
     box(steelDark,1.35,0.12,0.14,0.59,1.9,z,g);
     box(mat(0xffd94d,0.75),0.4,0.22,0.4,1.18,0.11,z,g);
-    var brace=box(steelDark,0.08,1.5,0.08,0.85,1.25,z,g); brace.rotation.z=0.7;
+    var brace=box(steelDark,0.08,1.5,0.08,1.02,1.25,z,g); brace.rotation.z=0.7;
   });
   /* 前端高杆 + 红绿灯（朝向来车） */
   var mast=mesh(new THREE.CylinderGeometry(0.09,0.11,3.3,10),steelDark,1.18,1.65,4.1,g);
   mast.castShadow=true;
   box(steelDark,0.85,0.11,0.11,0.78,3.18,4.1,g);
-  var housing=box(mat(0x22282e,0.65),0.4,1.05,0.26,0.55,2.55,4.32,g);
+  var housing=box(mat(0x22282e,0.65),0.4,1.05,0.26,0.98,2.55,4.32,g);
   housing.castShadow=true;
   var lampMats=[0xff3322,0xffc61a,0x2ee66b].map(function(c){
     return new THREE.MeshBasicMaterial({color:c});
   });
   lampMats.forEach(function(m,i){
-    ball(m,0.115,0.115,0.06,0.55,2.88-i*0.33,4.47,g);
-    var hood=box(mat(0x22282e,0.65),0.3,0.05,0.22,0.55,3.0-i*0.33,4.5,g);
+    ball(m,0.115,0.115,0.06,0.98,2.88-i*0.33,4.47,g);
+    var hood=box(mat(0x22282e,0.65),0.3,0.05,0.22,0.98,3.0-i*0.33,4.5,g);
   });
   g.userData={lampMats:lampMats};
   g.visible=false; scene.add(g);
   return g;
 }
-/* 斜坡火车：车头前加斜坡，跑上去直达车顶（车顶 y=2.85，坡长 7） */
+/* 斜坡火车：跑上斜坡直达车顶（车顶 y=2.85，坡长 7）。
+   坡面顶面与 surfaceFor 的碰撞面是同一张平面：坡脚 (s=0,y=0) 到坡顶 (s=7,y=2.85)，
+   s 为距坡脚的距离。坡板中心按法线下移半个板厚，坡顶与车顶齐平、不凸唇；
+   坡下是实心楔体（略窄于坡板、后端埋进车身），没有支撑柱穿模、没有悬空缝。 */
 function buildRampTrain(){
   var g=buildTrain();
   var ramp=new THREE.Group(); g.add(ramp);
   var ang=Math.atan2(2.85,7);
+  var slopeLen=Math.sqrt(7*7+2.85*2.85);
+  /* 实心楔体：shape 的 x 轴 = -z（坡脚在前 +z），挤出后转到横向 */
+  var wedgeShape=new THREE.Shape();
+  wedgeShape.moveTo(-3.5,0); wedgeShape.lineTo(3.56,0); wedgeShape.lineTo(3.56,2.80); wedgeShape.lineTo(-3.5,0);
+  var wedge=mesh(new THREE.ExtrudeGeometry(wedgeShape,{depth:1.86,bevelEnabled:false}),
+    mat(0x7e8fa0,0.85),-0.93,0,0,ramp);
+  wedge.rotation.y=Math.PI/2; wedge.castShadow=true; wedge.receiveShadow=true;
+  /* 坡板：顶面中心在 (y=1.425,z=0)，中心沿法线 (0,cos,sin) 下移 0.08 */
   var slab=mesh(BOX,[mat(0x8a97a3,0.8),mat(0x8a97a3,0.8),
     new THREE.MeshStandardMaterial({map:texBarrier,roughness:0.75}),
-    mat(0x5a6672,0.85),mat(0x8a97a3,0.8),mat(0x8a97a3,0.8)],0,1.4,0,ramp);
-  slab.scale.set(1.95,0.16,7.7); slab.rotation.x=ang; slab.castShadow=true;
+    mat(0x5a6672,0.85),mat(0x8a97a3,0.8),mat(0x8a97a3,0.8)],
+    0,1.425-0.08*Math.cos(ang),-0.08*Math.sin(ang),ramp);
+  slab.scale.set(1.95,0.16,slopeLen); slab.rotation.x=ang;
+  slab.castShadow=true; slab.receiveShadow=true;
+  /* 两侧黄护栏：底边埋进坡板，内侧让开奶蛙身体 */
   [-0.92,0.92].forEach(function(x){
-    var rail=box(mat(0xffd94d,0.65),0.09,0.3,7.7,x,1.55,0,ramp);
-    rail.rotation.x=ang;
+    var rail=box(mat(0xffd94d,0.65),0.09,0.26,slopeLen,x,
+      1.425+0.09*Math.cos(ang),0.09*Math.sin(ang),ramp);
+    rail.rotation.x=ang; rail.castShadow=true;
   });
-  [[-1.8,0.65],[0.4,1.55],[2.6,2.45]].forEach(function(sup){
-    box(mat(0x5a6672,0.85),1.7,sup[1]*2,0.18,0,sup[1]-0.1,-sup[0],ramp);
-  });
+  /* 坡脚警示边，标出上坡入口（贴地，不绊脚） */
+  box(mat(0xffd94d,0.65),1.95,0.035,0.3,0,0.018,3.62,ramp);
   g.userData.ramp=ramp;
   return g;
 }
@@ -813,8 +888,9 @@ function spawnObstacle(type,lane,z,len){
     u.skirt.scale.z=roofLen; u.skirt.position.z=bodyZ;
     if(type==="rampTrain"){
       u.ramp.position.z=o.len/2-3.5;
-      u.glow.position.set(0,1.5,o.len/2-6.8);
+      u.glow.visible=false;
     }else{
+      u.glow.visible=true;
       u.glow.position.set(0,1.15,o.len/2+0.15);
     }
   }
@@ -838,18 +914,18 @@ var coinGeo=new THREE.CylinderGeometry(0.34,0.34,0.09,22);
 var coinMat=new THREE.MeshStandardMaterial({color:0xffc61a,roughness:0.25,metalness:0.75,emissive:0x8a5a00,emissiveIntensity:0.35});
 var coinInnerGeo=new THREE.CylinderGeometry(0.22,0.22,0.11,18);
 var coinsPool=[];
-for(var coi=0;coi<110;coi++){
+for(var coi=0;coi<170;coi++){
   var cg=new THREE.Group();
   var cm1=mesh(coinGeo,coinMat,0,0,0,cg); cm1.rotation.x=Math.PI/2;
   var cm2=mesh(coinInnerGeo,mat(0xffe066,0.3),0,0,0,cg); cm2.rotation.x=Math.PI/2;
   cg.visible=false; scene.add(cg);
   coinsPool.push({group:cg,active:false,magnet:false});
 }
-function spawnCoin(x,y,z){
+function spawnCoin(x,y,z,sky){
   for(var i=0;i<coinsPool.length;i++){
     var c=coinsPool[i];
     if(!c.active){
-      c.active=true;c.magnet=false;c.group.visible=true;
+      c.active=true;c.magnet=false;c.sky=!!sky;c.group.visible=true;
       c.group.position.set(x,y,z);
       return c;
     }
@@ -874,17 +950,32 @@ function buildPowerup(kind){
       box(red,0.3,0.42,0.3,s*0.34,-0.12,0,g);
       box(white,0.3,0.2,0.3,s*0.34,-0.42,0,g);
     });
+  }else if(kind==="jetpack"){
+    var tankM2=new THREE.MeshStandardMaterial({color:0xd8402e,roughness:0.35,metalness:0.45});
+    var steelM2=new THREE.MeshStandardMaterial({color:0xc9d2dc,roughness:0.3,metalness:0.8});
+    box(mat(0x37424e,0.6),0.72,0.85,0.15,0,0.05,0.1,g);
+    [-1,1].forEach(function(sd){
+      mesh(new THREE.CapsuleGeometry(0.17,0.48,4,14),tankM2,sd*0.26,0.08,-0.06,g);
+      mesh(new THREE.CylinderGeometry(0.18,0.18,0.1,14),steelM2,sd*0.26,0.28,-0.06,g);
+      mesh(new THREE.CylinderGeometry(0.08,0.16,0.22,14),steelM2,sd*0.26,-0.42,-0.06,g);
+      var fl=mesh(new THREE.ConeGeometry(0.13,0.5,12),
+        new THREE.MeshBasicMaterial({color:0xff7a1a,transparent:true,opacity:0.9,depthWrite:false}),sd*0.26,-0.78,-0.06,g);
+      fl.rotation.x=Math.PI;
+    });
+    var strap2=mesh(new THREE.TorusGeometry(0.42,0.045,8,24),mat(0x6e4a22,0.8),0,0.12,0.22,g);
+    strap2.rotation.x=Math.PI/2; strap2.scale.set(1,0.7,1);
   }else{
     var bubble=ball(new THREE.MeshPhysicalMaterial({color:0x9fe8ff,transparent:true,opacity:0.4,roughness:0.15}),0.52,0.52,0.52,0,0,0,g);
     var star=mesh(new THREE.OctahedronGeometry(0.3),new THREE.MeshStandardMaterial({color:0xffd94d,emissive:0xa87400,emissiveIntensity:0.7,roughness:0.3}),0,0,0,g);
     star.scale.y=1.5;
   }
-  var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:texSoft,color:kind==="magnet"?0xff8a7a:0x9fe8ff,transparent:true,opacity:0.65,depthWrite:false}));
+  var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:texSoft,color:kind==="magnet"?0xff8a7a:(kind==="jetpack"?0xffb03a:0x9fe8ff),transparent:true,opacity:0.65,depthWrite:false}));
   halo.scale.set(2.2,2.2,1); g.add(halo);
   g.visible=false; scene.add(g);
   return {kind:kind,group:g,active:false};
 }
-var powerups=[buildPowerup("magnet"),buildPowerup("shield"),buildPowerup("magnet"),buildPowerup("shield")];
+var powerups=[buildPowerup("magnet"),buildPowerup("shield"),buildPowerup("jetpack"),
+  buildPowerup("magnet"),buildPowerup("shield"),buildPowerup("jetpack")];
 function spawnPowerup(kind,lane,z){
   for(var i=0;i<powerups.length;i++){
     var p=powerups[i];
@@ -946,6 +1037,9 @@ var danger=0,dangerHoldT=0,bestScore=0,shake=0,runPhase=0,chaserPhase=0;
 var magnetT=0,hasShield=false,nextRowD=70,nextPowerD=260,milestone=500;
 var introT=0,caughtT=0,heartT=0,growlT=3,knifeT=2,knifeSwingT=0,toastTimer=null,coinSfxT=0;
 var jumpBuffer=0,groundY=0,coyoteT=0,boostT=0,landT=0,moveSpeed=0,taughtBarrierStep=false;
+var flying=false,flyT=0,flyStartY=0,skyCoinT=0,skyPattern=0,flyWarned=false,landTargetSmooth=0;
+var FLY_Y=8.4,FLY_UP=1.0,FLY_CRUISE=5.6,FLY_DOWN=1.7,FLY_TOTAL=FLY_UP+FLY_CRUISE+FLY_DOWN;
+var firstPower=true,slopeTilt=0,introFlags={};
 var camPos=new THREE.Vector3(0.4,2.4,7.8),camLook=new THREE.Vector3(-0.2,1.1,-2);
 
 function toast(text,ms){
@@ -965,25 +1059,59 @@ function resetRun(){
   groundY=0;coyoteT=0;boostT=0;landT=0;jumpBuffer=0;taughtBarrierStep=false;
   speed=0;baseSpeed=13;elapsed=0;traveled=0;distanceM=0;score=0;coinCount=0;mult=1;cleanT=0;
   danger=0.35;dangerHoldT=0;shake=0;magnetT=0;hasShield=false;
-  nextRowD=48;nextPowerD=240;milestone=500;heartT=0;knifeT=2.2;
+  flying=false;flyT=0;flyWarned=false;slopeTilt=0;firstPower=true;
+  nextRowD=48;nextPowerD=175;milestone=500;heartT=0;knifeT=2.2;
   frog.group.position.set(0,0,0); frog.group.rotation.set(0,0,0);
   frog.body.rotation.set(0,0,0); frog.body.scale.set(1,1,1); frog.body.visible=true;
+  frog.jetpack.visible=false;
+  frog.flames.forEach(function(f){f.scale.set(1,0.001,1);});
+  frog.eyeL.scale.set(1,1,1); frog.eyeR.scale.set(1,1,1);
   shieldBubble.visible=false;
-  chaser.group.position.set(-2.0,0,-3.1);
+  chaser.group.position.set(-1.6,0,-2.85);
+  /* 主页/开局镜头附近不刷天桥、隧道、站牌拱门，免得挡标题、穿镜头 */
+  chunks.forEach(function(chunk){
+    if(chunk.position.z>-14){
+      chunk.userData.bridge.visible=false;
+      chunk.userData.tunnel.visible=false;
+      chunk.userData.arch.visible=false;
+    }
+  });
+  chaser.group.rotation.set(0,0,0);
   chaser.body.rotation.set(0,0,0);
-  coinLine(1,-24,8);
+  coinLine(1,-17,9);
+  coinLine(0,-28,6); coinLine(2,-28,6);
   $("darken").style.opacity=0;
   $("vignette").style.opacity=0;
   updateHud(true);
 }
 function startGame(){
   initAudio();
+  var fromOver=(state==="over");
   resetRun();
+  document.body.classList.remove("atHome");
   $("titleScr").classList.add("hidden");
   $("overScr").classList.add("hidden");
-  state="intro"; introT=0; paused=false; $("pauseBtn").textContent="⏸";
-  sfx.roar();
-  toast("刀盾狗来了，快跑！",1300);
+  state="intro"; introT=0; introFlags={}; paused=false; $("pauseBtn").textContent="⏸";
+  /* 刀盾狗从左后方场外扑入，奶蛙先面向镜头站着 */
+  chaser.group.position.set(-5.2,0,-4.8);
+  chaser.group.rotation.y=0.55;
+  frog.group.rotation.y=0;
+  if(fromOver){
+    camPos.set(1.9,2.25,8.2); camLook.set(-0.2,1.15,-1.2);
+    var dk2=$("darken");
+    dk2.style.transition="none"; dk2.style.opacity=0.9;
+    void dk2.offsetWidth;
+    dk2.style.transition=""; dk2.style.opacity=0;
+  }
+}
+function goHome(){
+  resetRun();
+  state="title"; paused=false;
+  document.body.classList.add("atHome");
+  $("overScr").classList.add("hidden");
+  $("titleScr").classList.remove("hidden");
+  $("bestChip").textContent="最高分 "+bestScore;
+  frog.group.rotation.y=0;
 }
 function gameOver(){
   state="over";
@@ -994,6 +1122,7 @@ function gameOver(){
   $("finalCoins").textContent=coinCount;
   $("finalDist").textContent=Math.floor(distanceM);
   $("bestLine").textContent=isBest?"新纪录！这次跑得最远":"最佳分数 "+bestScore;
+  $("bestChip").textContent="最高分 "+bestScore;
   $("overScr").classList.remove("hidden");
   $("vignette").style.opacity=0;
 }
@@ -1080,7 +1209,10 @@ function spawnRow(rowD){
   /* 道具偶尔出现在活路上 */
   if(traveled>nextPowerD){
     nextPowerD=traveled+rand(260,420);
-    spawnPowerup(Math.random()<0.5?"magnet":"shield",freeLane,z-7);
+    var pk=firstPower?"jetpack":pick(["magnet","shield","jetpack","magnet"]);
+    firstPower=false;
+    if(flying&&pk==="jetpack")pk="magnet";
+    spawnPowerup(pk,freeLane,z-7);
   }
   nextRowD=rowD+gap;
 }
@@ -1092,7 +1224,7 @@ function doMove(dir){
   if(nl!==lane){lane=nl;sfx.swoosh();}
 }
 function doJump(){
-  if(state!=="play"||paused)return;
+  if(state!=="play"||paused||flying)return;   /* 天上只能左右滑 */
   if((grounded||coyoteT>0)&&stumbleT<=0){
     vy=12.8;grounded=false;coyoteT=0;
     if(slideT>0)boostT=Math.max(boostT,0.4);   // 滑铲接跳 = 远跳
@@ -1101,7 +1233,7 @@ function doJump(){
   }else jumpBuffer=0.18;
 }
 function doSlide(){
-  if(state!=="play"||paused)return;
+  if(state!=="play"||paused||flying)return;   /* 天上只能左右滑 */
   if(!grounded){vy=Math.min(vy,-25);}          // 空中猛砸下来
   if(slideT<=0.1)sfx.slide();
   slideT=0.95;                                  // 铲得更久
@@ -1109,7 +1241,7 @@ function doSlide(){
   burst(px,py+0.12,0.45,0xffe9b8,10,1.5,1.4,0.4);
 }
 function stumble(type){
-  if(invulnT>0)return;
+  if(invulnT>0||flying)return;
   if(hasShield){
     hasShield=false;shieldBubble.visible=false;invulnT=1.6;
     sfx.shieldBreak();shake=Math.max(shake,0.35);
@@ -1129,6 +1261,44 @@ function stumble(type){
   }else{
     toast(danger>0.62?"它快抓到你了！":"踉跄了，它扑近了！",1200);
   }
+}
+
+/* ---------- 喷气背包飞行 ---------- */
+function landingSurface(){
+  var best=0;
+  obstacles.forEach(function(o){
+    if(!o.active)return;
+    var surf=surfaceFor(o);
+    if(surf!==null&&surf>best)best=surf;
+  });
+  return best;
+}
+function spawnSkyPattern(){
+  var y=FLY_Y+0.85,z=-38,k=skyPattern++%4,i;
+  if(k===0){                                   /* 直线排 */
+    var l=randi(0,2);
+    for(i=0;i<8;i++)spawnCoin(LANES[l],y,z-i*1.7,true);
+  }else if(k===1){                             /* 蛇形换道排 */
+    var seq=[0,1,2,1,0,1,2,1,0];
+    for(i=0;i<seq.length;i++)spawnCoin(LANES[seq[i]],y,z-i*1.9,true);
+  }else if(k===2){                             /* 三道齐排 */
+    for(var r2=0;r2<3;r2++)for(i=0;i<3;i++)spawnCoin(LANES[i],y,z-r2*2.1,true);
+  }else{                                       /* 双线排 */
+    var a=randi(0,1);
+    for(i=0;i<6;i++){spawnCoin(LANES[a],y,z-i*1.8,true);spawnCoin(LANES[a+1],y,z-i*1.8,true);}
+  }
+}
+function startFlight(){
+  flying=true; flyT=0; flyWarned=false; flyStartY=py;
+  grounded=false; slideT=0; vy=0; jumpBuffer=0; landTargetSmooth=py;
+  frog.jetpack.visible=true;
+  frog.jetpack.scale.set(0.2,0.2,0.2);
+  boostT=Math.max(boostT,0.9);
+  skyCoinT=0.55; skyPattern=randi(0,3);
+  spawnSkyPattern();
+  sfx.jet(); sfx.power();
+  burst(px,py+0.3,0.5,0xffa63d,26,1.8,1.2,0.6);
+  toast("喷气背包！只能左右滑换道吃金币",1700);
 }
 
 /* ---------- 输入 ----------
@@ -1157,6 +1327,7 @@ container.addEventListener("pointercancel",pEnd);
 document.addEventListener("touchmove",function(e){e.preventDefault();},{passive:false});
 $("startBtn").addEventListener("click",startGame);
 $("againBtn").addEventListener("click",startGame);
+$("homeBtn").addEventListener("click",goHome);
 $("muteBtn").addEventListener("click",function(){
   initAudio(); muted=!muted;
   $("muteBtn").textContent=muted?"🔇":"🔊";
@@ -1180,6 +1351,8 @@ function updateHud(force){
   $("powMagnet").className="power"+(magnetT>0?" on":"");
   if(magnetT>0)$("powMagnet").textContent="🧲 磁铁 "+Math.ceil(magnetT)+"s";
   $("powShield").className="power"+(hasShield?" on":"");
+  $("powJet").className="power"+(flying?" on":"");
+  if(flying)$("powJet").textContent="🚀 喷气背包 "+Math.max(0,Math.ceil(FLY_TOTAL-flyT))+"s";
 }
 
 /* ---------- 主循环 ---------- */
@@ -1231,7 +1404,7 @@ function update(dt){
       if(danger>0.35)sfx.knife();
     }
   }else if(state==="title"||state==="over"){
-    speed=lerp(speed,state==="title"?2.2:0,Math.min(1,dt*2));
+    speed=lerp(speed,0,Math.min(1,dt*2));
   }else if(state==="caught"){
     speed=lerp(speed,0,Math.min(1,dt*3.2));
   }
@@ -1240,23 +1413,61 @@ function update(dt){
   moveSpeed=speed+(boostT>0?5.5*clamp(boostT/0.85,0,1):0);
   updateBgm(dt,playing);
 
-  /* 开局演出 */
+  /* 开局演出：刀盾狗从左后扑入镜头挥刀咆哮，奶蛙受惊转身起跑，镜头绕到背后第三人称 */
   if(state==="intro"){
     introT+=dt;
     var t=introT;
-    if(t<0.34){
-      var k=t/0.34, e=k*k;
-      chaser.group.position.set(lerp(-2.0,0.95,e),Math.sin(k*Math.PI)*0.85,lerp(-3.1,-1.7,e));
-      chaser.armKnife.rotation.z=lerp(-2.9,-1.0,e);
-      frog.group.position.y=Math.sin(clamp((t-0.16)/0.3,0,1)*Math.PI)*0.75;
-    }else{
-      var k2=clamp((t-0.34)/0.85,0,1), e2=1-Math.pow(1-k2,3);
-      speed=baseSpeed*e2;
-      chaser.group.position.set(lerp(0.95,px-0.55,e2),0,lerp(-1.7,4.6,e2));
-      frog.group.rotation.y=lerp(0,Math.PI,clamp((t-0.3)/0.32,0,1));
-      frog.group.position.y=Math.abs(Math.sin(t*16))*0.16*e2;
-      if(t>1.25){state="play";frog.group.position.y=0;}
+    function seg(a,b){return clamp((t-a)/(b-a),0,1);}
+    function easeOut(k){return 1-Math.pow(1-k,3);}
+    function easeInOut(k){return k*k*(3-2*k);}
+    if(t>0.08&&!introFlags.roar){introFlags.roar=true;sfx.roar();toast("刀盾狗来了，快跑！",1500);}
+    if(t>0.55&&!introFlags.land){
+      introFlags.land=true; shake=reduced?0.12:0.4; sfx.land();
+      burst(-1.45,0.2,-1.6,0xcfc4a8,20,2.0,2.2,0.6);
     }
+    if(t>0.98&&!introFlags.slash){introFlags.slash=true;sfx.knife();sfx.growl();}
+    /* 刀盾狗走位：场外扑入 -> 落地蓄势 -> 挥刀扑击 -> 从左侧绕到身后追赶（不穿奶蛙） */
+    var cp=chaser.group.position;
+    if(t<0.55){
+      var k=easeOut(seg(0,0.55));
+      cp.set(lerp(-5.2,-1.45,k),Math.sin(k*Math.PI)*1.05,lerp(-4.8,-1.6,k));
+      chaser.group.rotation.y=lerp(0.55,0.18,k);
+      chaser.armKnife.rotation.z=lerp(-1.6,-3.35,k);        // 高举蓄势
+    }else if(t<0.98){
+      var k2=seg(0.55,0.98);
+      cp.set(-1.45,-Math.sin(k2*Math.PI)*0.1,-1.6);           // 落地压低身子
+      chaser.group.rotation.y=lerp(0.18,0.3,k2);
+      chaser.armKnife.rotation.z=-3.35+Math.sin(k2*Math.PI*3)*0.09;
+    }else if(t<1.28){
+      var k3=easeOut(seg(0.98,1.28));
+      cp.set(lerp(-1.45,-1.4,k3),Math.sin(k3*Math.PI)*0.42,lerp(-1.6,-0.95,k3));
+      chaser.armKnife.rotation.z=lerp(-3.35,-0.85,k3);        // 挥刀劈下
+    }else{
+      var k4=easeInOut(seg(1.28,2.3));
+      var midX=-2.35,midZ=1.9;
+      var bx=(1-k4)*(1-k4)*-1.4+2*(1-k4)*k4*midX+k4*k4*(px-0.85);
+      var bz=(1-k4)*(1-k4)*-0.95+2*(1-k4)*k4*midZ+k4*k4*4.7;
+      cp.set(bx,Math.abs(Math.sin(t*11))*0.3*k4,bz);
+      chaser.group.rotation.y=lerp(0.3,0,k4);
+      chaser.armKnife.rotation.z=lerp(-0.85,-2.9,easeOut(seg(1.28,1.8)));
+    }
+    chaser.armShield.rotation.x=-0.55;
+    chaser.body.rotation.x=0.2;
+    /* 奶蛙：面向镜头待机 -> 受惊跳起 -> 转身起跑 */
+    if(t<0.45){
+      frog.group.position.y=0;
+      frog.group.rotation.y=0;
+    }else if(t<0.95){
+      var sk=seg(0.45,0.95);
+      frog.group.position.y=Math.sin(sk*Math.PI)*0.7;
+      frog.group.rotation.y=Math.PI*easeInOut(seg(0.58,0.95));
+    }else{
+      frog.group.rotation.y=Math.PI;
+      frog.group.position.y=Math.abs(Math.sin(t*15))*0.16;
+    }
+    frog.group.position.x=px;
+    speed=t<0.9?0:baseSpeed*easeInOut(seg(0.9,2.3));
+    if(t>=2.3){state="play";frog.group.position.y=0;chaser.group.rotation.y=0;}
   }
   /* 被抓演出 */
   if(state==="caught"){
@@ -1298,8 +1509,41 @@ function update(dt){
     while(nextRowD-traveled<112)spawnRow(nextRowD);
   }
 
-  /* 玩家物理：地面 / 红绿灯杆梁 / 车顶 / 斜坡 */
-  if(playing){
+  /* 玩家物理：地面 / 红绿灯杆梁 / 车顶 / 斜坡 / 喷气飞行 */
+  if(playing&&flying){
+    px=lerp(px,LANES[lane],Math.min(1,dt*9));            // 天上换道稍带漂移感
+    flyT+=dt;
+    if(flyT<FLY_UP){
+      var uk=flyT/FLY_UP, ue=1-Math.pow(1-uk,3);
+      py=lerp(flyStartY,FLY_Y,ue);
+    }else if(flyT<FLY_UP+FLY_CRUISE){
+      py=FLY_Y+Math.sin(time*2.6)*0.22;
+      landTargetSmooth=lerp(landTargetSmooth,landingSurface(),Math.min(1,dt*3));
+    }else if(flyT<FLY_TOTAL){
+      if(!flyWarned){flyWarned=true;toast("喷气要没了，左右滑选好落点",1500);sfx.beep();setTimeout(function(){sfx.beep();},260);}
+      var dk=(flyT-FLY_UP-FLY_CRUISE)/FLY_DOWN, de=dk*dk*(3-2*dk);
+      landTargetSmooth=lerp(landTargetSmooth,landingSurface(),Math.min(1,dt*4));
+      py=lerp(FLY_Y,landTargetSmooth,de);
+    }else{
+      flying=false;
+      py=landingSurface(); grounded=true; vy=0; groundY=py; landT=0.16;
+      invulnT=Math.max(invulnT,0.9);                     // 落地瞬间不吃撞
+      frog.jetpack.visible=false;
+      frog.flames.forEach(function(f){f.scale.set(1,0.001,1);});
+      sfx.land(); sfx.power();
+      burst(px,py+0.15,0.3,0xffd94d,20,2.0,2.4,0.6);
+      toast("落地！继续跑",1100);
+    }
+    if(flying){
+      skyCoinT-=dt;
+      if(skyCoinT<=0&&flyT<FLY_UP+FLY_CRUISE-0.4){spawnSkyPattern();skyCoinT=1.15;}
+      if(Math.random()<0.5)boostT=Math.max(boostT,0.3);  // 天上飞得快一点
+    }
+    groundY=py; coyoteT=0; jumpBuffer=0;
+    if(landT>0)landT-=dt;
+    if(invulnT>0)invulnT-=dt;
+    slopeTilt=lerp(slopeTilt,0,Math.min(1,dt*8));
+  }else if(playing){
     px=lerp(px,LANES[lane],Math.min(1,dt*18));
     if(jumpBuffer>0){jumpBuffer-=dt;if(grounded||coyoteT>0){jumpBuffer=0;doJump();}}
     var prevPy=py, wasGrounded=grounded;
@@ -1328,6 +1572,9 @@ function update(dt){
       if(support<py-0.55){ grounded=false;coyoteT=0.13;vy=0; }           // 走出梁/车顶边缘
       else py=support;
     }
+    /* 在斜坡上时身体贴合坡面角度，脚掌不陷坡 */
+    var slopeTarget=(grounded&&supportType==="rampTrain"&&py<2.8)?Math.atan2(2.85,7):0;
+    slopeTilt=lerp(slopeTilt,slopeTarget,Math.min(1,dt*11));
     groundY=grounded?py:groundY;
     if(coyoteT>0)coyoteT-=dt;
     if(landT>0)landT-=dt;
@@ -1337,11 +1584,9 @@ function update(dt){
   }
   var sliding=slideT>0&&grounded;
   runPhase+=dt*(4+moveSpeed*1.15)*(playing||state==="intro"?1:0.25);
-  var bob=(grounded&&!sliding&&(playing||state==="intro"))?Math.abs(Math.sin(runPhase))*0.15:0;
+  var bob=(grounded&&!sliding&&!flying&&(playing||state==="intro"))?Math.abs(Math.sin(runPhase))*0.15:0;
   if(state!=="intro"&&state!=="caught"){
     frog.group.position.set(px,py+bob,0);
-  }else if(state==="intro"&&introT>=0.34){
-    frog.group.position.x=px;
   }
   if(playing||state==="over"){
     frog.group.rotation.y=state==="over"?frog.group.rotation.y:Math.PI+(LANES[lane]-px)*0.14;
@@ -1350,6 +1595,7 @@ function update(dt){
   var squash=1;
   if(landT>0)squash=0.8+ (0.2-landT)*1.1;
   else if(!grounded)squash=1+clamp(vy*0.014,-0.13,0.2);
+  else if(state==="intro"&&introT>=0.45&&introT<0.95)squash=1.16;
   else if(playing&&!sliding)squash=1+Math.sin(runPhase*2)*0.055;
   if(stumbleT>0){
     var sk=stumbleT/0.55;
@@ -1360,14 +1606,41 @@ function update(dt){
     frog.body.rotation.x=lerp(frog.body.rotation.x,-0.95,Math.min(1,dt*16));
     frog.armL.rotation.x=-2.6;frog.armR.rotation.x=-2.6;
     if(Math.random()<0.5)burst(px+rand(-0.3,0.3),0.1,0.5,0xffe9b8,1,0.6,1.1,0.35);
+  }else if(flying){
+    /* 喷气姿势：身体前倾、小手抓紧背带、双腿蹬直拖在后面 */
+    frog.body.rotation.x=lerp(frog.body.rotation.x,0.42,Math.min(1,dt*7));
+    frog.armL.rotation.x=lerp(frog.armL.rotation.x,-0.95,Math.min(1,dt*9));
+    frog.armR.rotation.x=lerp(frog.armR.rotation.x,-0.95,Math.min(1,dt*9));
+    frog.armL.rotation.z=lerp(frog.armL.rotation.z,-0.32,Math.min(1,dt*9));
+    frog.armR.rotation.z=lerp(frog.armR.rotation.z,0.32,Math.min(1,dt*9));
+  }else if(state==="intro"){
+    if(introT<0.45){
+      var breath0=Math.sin(time*2.4)*0.05;
+      frog.body.rotation.x=0;
+      frog.armL.rotation.x=-0.12+breath0; frog.armR.rotation.x=-0.12+breath0;
+      frog.armL.rotation.z=0.14; frog.armR.rotation.z=-0.14;
+    }else if(introT<0.95){
+      frog.body.rotation.x=-0.28;                        // 受惊后仰
+      frog.armL.rotation.z=2.65; frog.armR.rotation.z=-2.65;   // 双手举过头
+      frog.armL.rotation.x=-0.5; frog.armR.rotation.x=-0.5;
+    }else{
+      frog.body.rotation.x=0.2;
+      var swingI=Math.sin(runPhase)*1.1;
+      frog.armL.rotation.x=swingI; frog.armR.rotation.x=-swingI;
+      frog.armL.rotation.z=0.4; frog.armR.rotation.z=-0.4;
+    }
   }else if(state==="title"){
     frog.body.rotation.x=0;
     var breath=Math.sin(time*2.4)*0.05;                 // 小手扶肚子，肚子轻轻起伏
     frog.armL.rotation.x=-0.12+breath; frog.armR.rotation.x=-0.12+breath;
     frog.armL.rotation.z=0.14; frog.armR.rotation.z=-0.14;
+    if((time%4.6)<1.25){                                // 隔一会儿挥挥手
+      frog.armR.rotation.z=-2.5+Math.sin(time*13)*0.4;
+      frog.armR.rotation.x=-0.35;
+    }
     frog.group.position.y=Math.abs(Math.sin(time*3.2))*0.1;
   }else{
-    frog.body.rotation.x=lerp(frog.body.rotation.x,grounded?0.14:-0.2,Math.min(1,dt*10));
+    frog.body.rotation.x=lerp(frog.body.rotation.x,(grounded?0.14:-0.2)-slopeTilt*0.85,Math.min(1,dt*10));
     var swing=grounded?Math.sin(runPhase)*1.05:-0.85;
     frog.armL.rotation.x=swing; frog.armR.rotation.x=-swing;
     var armOut=grounded?0.34:1.55;                      // 跳起来张开胳膊
@@ -1377,7 +1650,13 @@ function update(dt){
   frog.body.scale.set(2-squash>1.14?1.14:(sliding?1.12:1/Math.sqrt(squash)),
     sliding?0.58:squash,sliding?1.25:1);
   if(state==="caught")frog.body.scale.y=lerp(frog.body.scale.y,0.55,0.4);
-  if(sliding){ frog.footL.rotation.x=-1.25; frog.footR.rotation.x=-1.05; }
+  if(flying){
+    frog.footL.rotation.x=0.62+Math.sin(time*9)*0.09;    // 双腿蹬直拖后
+    frog.footR.rotation.x=0.78+Math.cos(time*9)*0.09;
+  }else if(state==="intro"&&introT>0.9){
+    frog.footL.rotation.x=Math.sin(runPhase)*1.2;
+    frog.footR.rotation.x=-Math.sin(runPhase)*1.2;
+  }else if(sliding){ frog.footL.rotation.x=-1.25; frog.footR.rotation.x=-1.05; }
   else if(grounded&&playing){
     frog.footL.rotation.x=Math.sin(runPhase)*1.2;
     frog.footR.rotation.x=-Math.sin(runPhase)*1.2;
@@ -1389,12 +1668,27 @@ function update(dt){
   var bellyS=1+Math.sin(runPhase*2-0.9)*0.05*bellyAmp+(landT>0?0.1:0);
   frog.belly.scale.set(bellyS,2-bellyS,bellyS);
   var blink=(time%3.4)>3.28?0.12:1;
-  frog.eyeL.scale.y=blink; frog.eyeR.scale.y=blink;
+  var eyeWide=(state==="intro"&&introT>=0.45&&introT<1.1)?1.45:1;
+  frog.eyeL.scale.set(eyeWide,blink*eyeWide,eyeWide);
+  frog.eyeR.scale.set(eyeWide,blink*eyeWide,eyeWide);
   frog.body.rotation.z=playing?-(LANES[lane]-px)*0.16+Math.sin(runPhase)*0.06*(grounded?1:0.3):0;
   frog.body.visible=!(invulnT>0&&stumbleT<=0&&Math.floor(time*13)%2===0&&state==="play");
   if(shieldBubble.visible){
     shieldBubble.rotation.y+=dt*2;
     var ss=1+Math.sin(time*5)*0.05; shieldBubble.scale.set(ss,ss,ss);
+  }
+  if(frog.jetpack.visible){
+    var jp=frog.jetpack.scale.x;
+    jp=lerp(jp,1,Math.min(1,dt*10));
+    frog.jetpack.scale.set(jp,jp,jp);
+    var flameLen=flying?(flyT<FLY_UP?1.35:(flyT>FLY_UP+FLY_CRUISE?0.45:1)):0.001;
+    frog.flames.forEach(function(f,fi){
+      var fl=flameLen*(0.85+Math.random()*0.4);
+      f.scale.set(0.9+Math.random()*0.25,Math.max(0.001,fl),0.9+Math.random()*0.25);
+    });
+    if(flying&&Math.random()<0.85){
+      burst(px+(Math.random()<0.5?-0.27:0.27),py+0.1,0.62,Math.random()<0.5?0xff7a1a:0xffc61a,2,0.35,-4.2,0.4);
+    }
   }
 
   /* 刀盾狗追赶 */
@@ -1418,6 +1712,8 @@ function update(dt){
       burst(cx+rand(-0.7,0.7),0.25,cz+rand(-0.4,0.7),0x2e3524,1,0.35,0.9,0.8);
   }else if(state==="title"){
     chaserPhase+=dt*2.2;
+    chaser.group.position.x=-1.6+Math.sin(time*0.65)*0.26;
+    chaser.group.position.z=-2.85+Math.cos(time*0.5)*0.18;
     chaser.group.position.y=Math.abs(Math.sin(chaserPhase))*0.07;
     chaser.armKnife.rotation.z=-2.9+Math.sin(time*1.4)*0.16;
     chaser.armShield.rotation.x=-0.3;
@@ -1429,10 +1725,10 @@ function update(dt){
   }
   /* 头扭动盯人 + 裂口开合 */
   chaser.head.rotation.z=Math.sin(time*1.9)*0.17;
-  chaser.head.rotation.x=Math.sin(time*2.6)*0.07;
-  var mawOpen=state==="title"?0.75:(0.55+danger*0.75+Math.max(0,Math.sin(time*7))*0.22*danger);
+  chaser.head.rotation.x=Math.sin(time*2.6)*0.07-(flying?0.42:0);
+  var mawOpen=state==="title"?0.75:(state==="intro"?1.65:(0.55+danger*0.75+Math.max(0,Math.sin(time*7))*0.22*danger));
   chaser.mouth.scale.set(1,mawOpen,1);
-  chaser.eyeLight.intensity=state==="title"?1.4:0.4+danger*2.6;
+  chaser.eyeLight.intensity=state==="title"?1.4:(state==="intro"?3.2:0.4+danger*2.6);
 
   /* 障碍移动与碰撞 */
   obstacles.forEach(function(o){
@@ -1448,7 +1744,7 @@ function update(dt){
     var halfDepth=o.type==="overhead"?0.3:o.len/2;
     var frontZ=o.group.position.z+halfDepth;
     var backZ=o.group.position.z-halfDepth;
-    if(playing&&!o.hitDone&&frontZ>-0.42&&backZ<0.42){
+    if(playing&&!flying&&!o.hitDone&&frontZ>-0.42&&backZ<0.42){
       if(Math.abs(px-LANES[o.lane])<0.94){
         var hit=false;
         if(o.type==="train"||o.type==="rampTrain"){
@@ -1470,6 +1766,7 @@ function update(dt){
     var p=c.group.position;
     p.z+=moveSpeed*dt;
     c.group.rotation.y+=dt*4.6;
+    if(c.sky&&flying&&p.z>-27)p.y=lerp(p.y,py+0.85,Math.min(1,dt*3.2));
     if(playing&&magnetT>0){
       var dx=px-p.x,dy=(py+0.9)-p.y,dz=0-p.z;
       var d2=dx*dx+dy*dy+dz*dz;
@@ -1497,8 +1794,9 @@ function update(dt){
     p.z+=moveSpeed*dt;
     pw.group.rotation.y+=dt*3;
     p.y=1.05+Math.sin(time*4+p.z)*0.14;
-    if(playing&&Math.abs(p.z)<0.95&&Math.abs(p.x-px)<0.95&&Math.abs(p.y-(py+0.85))<1.2){
+    if(playing&&!flying&&Math.abs(p.z)<0.95&&Math.abs(p.x-px)<0.95&&Math.abs(p.y-(py+0.85))<1.2){
       pw.active=false;pw.group.visible=false;
+      if(pw.kind==="jetpack"){startFlight();return;}
       if(pw.kind==="magnet"){magnetT=8;toast("磁铁！金币都过来",1300);}
       else{hasShield=true;shieldBubble.visible=true;toast("护盾！能挡一次",1300);}
       sfx.power();
@@ -1513,12 +1811,20 @@ function update(dt){
   /* 镜头 */
   var wantPos,wantLook;
   if(state==="title"){
-    wantPos=new THREE.Vector3(0.4+Math.sin(time*0.4)*0.35,2.45,7.8);
-    wantLook=new THREE.Vector3(-0.25,1.15,-2);
+    wantPos=new THREE.Vector3(1.9+Math.sin(time*0.4)*0.3,2.25,8.2);
+    wantLook=new THREE.Vector3(-0.2,1.15,-1.2);
   }else if(state==="intro"){
-    var ik=clamp(introT/1.25,0,1),ie=ik*ik*(3-2*ik);
-    wantPos=new THREE.Vector3(lerp(0.4,px*0.55,ie),lerp(2.45,6.05,ie),lerp(7.8,8.6,ie));
-    wantLook=new THREE.Vector3(lerp(-0.25,px*0.75,ie),lerp(1.15,1.15,ie),lerp(-2,-9,ie));
+    /* 先停在正面看刀盾狗扑入，再从右侧绕到背后第三人称 */
+    var ik=clamp((introT-0.75)/1.55,0,1),ie=ik*ik*(3-2*ik);
+    var p0x=1.9,p0y=2.25,p0z=8.2, p1x=6.6,p1y=3.7,p1z=2.4, p2x=px*0.55,p2y=6.05,p2z=8.6;
+    wantPos=new THREE.Vector3(
+      (1-ie)*(1-ie)*p0x+2*(1-ie)*ie*p1x+ie*ie*p2x,
+      (1-ie)*(1-ie)*p0y+2*(1-ie)*ie*p1y+ie*ie*p2y,
+      (1-ie)*(1-ie)*p0z+2*(1-ie)*ie*p1z+ie*ie*p2z);
+    wantLook=new THREE.Vector3(lerp(-0.35,px*0.75,ie),lerp(1.25,1.15,ie),lerp(-1.4,-9,ie));
+  }else if(flying){
+    wantPos=new THREE.Vector3(px*0.55,py+3.15,9.7);
+    wantLook=new THREE.Vector3(px*0.75,py+0.65,-9);
   }else{
     wantPos=new THREE.Vector3(px*0.55,6.05+py*0.42,8.6);
     wantLook=new THREE.Vector3(px*0.75,1.15+py*0.38,-9);
@@ -1533,7 +1839,7 @@ function update(dt){
   }
   camera.lookAt(camLook);
   var baseFov=camera.aspect<0.75?70:62;
-  var wantFov=baseFov+clamp((moveSpeed-13)*0.4,0,8);
+  var wantFov=baseFov+clamp((moveSpeed-13)*0.4,0,8)+(flying?5:0);
   if(Math.abs(camera.fov-wantFov)>0.08){camera.fov=lerp(camera.fov,wantFov,Math.min(1,dt*3));camera.updateProjectionMatrix();}
 
   /* 危险红晕 */
@@ -1546,7 +1852,9 @@ function update(dt){
 }
 resetRun();
 state="title";
+document.body.classList.add("atHome");
 frog.group.rotation.y=0;
+camPos.set(1.9,2.25,8.2); camLook.set(-0.2,1.15,-1.2);
 animate();
 })();
 </script>
